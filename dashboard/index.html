@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Radar Senja — Token Launch Radar</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="masthead">
+  <div>
+    <h1>RADAR <span>SENJA</span></h1>
+    <p class="tagline">Pre-token protocols ranked by implied launch value, from the frozen DefiLlama snapshot of <b id="as-of">—</b>.</p>
+  </div>
+  <div class="stats" id="stats"></div>
+</header>
+
+<section class="model">
+  <h2>How the board is built</h2>
+  <p id="model-note"></p>
+  <p class="fineprint">Protocols whose record shows no token are ranked; wrapped, staked or bridged products of tokens that already trade are set aside, because their value already exists as the parent token. A protocol “records no token” in the snapshot — that is the record's statement, not proof none exists.</p>
+</section>
+
+<section class="controls">
+  <input id="q" type="search" placeholder="Search name or slug…">
+  <select id="f-category"><option value="">All categories</option></select>
+  <select id="f-chain"><option value="">All chains</option></select>
+  <select id="f-tvl">
+    <option value="0">Any TVL</option>
+    <option value="10000000">TVL ≥ $10M</option>
+    <option value="50000000">TVL ≥ $50M</option>
+    <option value="250000000">TVL ≥ $250M</option>
+  </select>
+  <label class="toggle"><input id="f-watch" type="checkbox"> Watchlist only</label>
+  <select id="f-sort">
+    <option value="rank">Sort: implied value</option>
+    <option value="tvl">Sort: TVL</option>
+    <option value="growth">Sort: 7d growth</option>
+    <option value="age">Sort: age</option>
+    <option value="name">Sort: name</option>
+  </select>
+  <span class="count" id="count"></span>
+</section>
+
+<main class="layout">
+  <div class="board-wrap">
+    <table class="board">
+      <thead>
+        <tr><th>#</th><th>Protocol</th><th>Category</th><th>Chains</th><th class="num">TVL</th><th class="num">7d</th><th class="num">Multiple</th><th class="num">Implied value</th></tr>
+      </thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+  <aside class="detail" id="detail">
+    <p class="hint">Select a protocol to see how its implied value is built and how to farm it.</p>
+  </aside>
+</main>
+
+<footer>
+  <p>Implied values are model estimates from a frozen snapshot — not predictions, not financial advice. Data: <span id="source">DefiLlama</span>.</p>
+</footer>
+
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
